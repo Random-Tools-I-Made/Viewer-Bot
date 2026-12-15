@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proxy Player — a free 4-slot Twitch wall</title>
+  <meta name="description" content="Proxy Player is a free Windows app that puts four real Twitch players on one wall, each through its own SOCKS5 proxy. Vibecoded with DeepSeek V4.1 Flash. Download, test, and report bugs to .a3cdq on Discord.">
+  <meta name="theme-color" content="#0a0b10">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Proxy Player — four Twitch streams, four proxies, one wall">
+  <meta property="og:description" content="A free Windows wall for four real Twitch players. One SOCKS5 proxy per tile, live viewer count, automatic fallback. Vibecoded with DeepSeek V4.1 Flash.">
+  <meta property="og:url" content="https://script-cracker.github.io/Viewer-Bot/">
+  <meta property="og:image" content="https://script-cracker.github.io/Viewer-Bot/assets/proxy-player-wall.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Proxy Player — a free 4-slot Twitch wall">
+  <meta name="twitter:description" content="Four real Twitch players, four SOCKS5 proxies, one Windows app. Free. Vibecoded with DeepSeek V4.1 Flash.">
+  <meta name="twitter:image" content="https://script-cracker.github.io/Viewer-Bot/assets/proxy-player-wall.png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="Proxy Player home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img"><rect width="64" height="64" rx="16" fill="#a970ff"/><path d="M26 20.5 45 32 26 43.5z" fill="#0b0c11"/></svg>
+        </span>
+        <span class="brand-text">Proxy <strong>Player</strong></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#what">What it is</a>
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="#bugs">Bugs</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="downloads/Proxy-Player-1.3.1.zip" download>Get 1.3.1</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> Free Windows app <span class="eyebrow-sep">·</span> v1.3.1</div>
+          <h1>Four Twitch streams.<br><span class="grad">Four proxies.</span><br>One wall.</h1>
+          <p class="lede">
+            Proxy Player puts four real Twitch players in one window. Every tile gets its own
+            SOCKS5 proxy, its own persistent browser profile, and an automatic replacement
+            when a free proxy dies.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="downloads/Proxy-Player-1.3.1.zip" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>
+              Download for Windows
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/script-Cracker/Viewer-Bot" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.7 5.4 3 5.4 3a4.4 4.4 0 0 0-.1 3.2A4.7 4.7 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>
+              View on GitHub
+            </a>
+          </div>
+          <p class="fine">Free · No account needed · 41.9 MB · Windows 10/11 x64</p>
+          <ul class="hero-points">
+            <li><span aria-hidden="true">✓</span> Real Twitch players, not thumbnails</li>
+            <li><span aria-hidden="true">✓</span> Fastest working proxies open first</li>
+            <li><span aria-hidden="true">✓</span> Stalled tiles rotate automatically</li>
+          </ul>
+        </div>
+
+        <div class="hero-art">
+          <div class="glow" aria-hidden="true"></div>
+          <figure class="app-frame">
+            <div class="app-bar">
+              <span class="app-dot red"></span><span class="app-dot amber"></span><span class="app-dot green"></span>
+              <span class="app-title">Proxy Player — live wall</span>
+              <span class="app-live"><i></i> 4 live</span>
+            </div>
+            <img src="assets/proxy-player-wall.png" alt="Proxy Player showing four live Twitch streams on a dark purple interface" width="1296" height="768">
+          </figure>
+          <div class="float-card float-a">
+            <span class="float-icon live-icon" aria-hidden="true"></span>
+            <div><strong>4 live</strong><small>6,370 viewers</small></div>
+          </div>
+          <div class="float-card float-b">
+            <span class="float-icon swap-icon" aria-hidden="true">↻</span>
+            <div><strong>Auto-fallback</strong><small>stalled proxy replaced</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <dl class="stats">
+          <div><dt>4</dt><dd>real players</dd></div>
+          <div><dt>1</dt><dd>proxy per tile</dd></div>
+          <div><dt>300</dt><dd>proxies max</dd></div>
+          <div><dt>0</dt><dd>accounts needed</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="what">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">What it is</p>
+          <h2>A tiny Twitch wall for testing proxies, not a commercial product.</h2>
+          <p class="body-lg">
+            Proxy Player is a Windows desktop app built with .NET 10, WinForms, and Microsoft
+            WebView2. It opens four genuine Twitch embeds side by side. Each tile is isolated
+            in its own mini-browser, and each one is routed through a different SOCKS5 proxy.
+          </p>
+          <p>
+            Before a tile opens, the app checks the proxy against Twitch's player, asks for a
+            real playback token and HLS playlist, and measures how fast the first video
+            segment arrives. The fastest playable proxies open first; the rest wait as spares.
+            If a tile stops advancing, it is replaced.
+          </p>
+          <div class="note-row">
+            <span class="note-chip">.NET 10</span>
+            <span class="note-chip">WebView2</span>
+            <span class="note-chip">SOCKS5</span>
+            <span class="note-chip">ProxyScrape</span>
+          </div>
+        </div>
+
+        <aside class="at-glance" aria-label="At a glance">
+          <h3>At a glance</h3>
+          <ul>
+            <li><span>Platform</span><strong>Windows 10 / 11 x64</strong></li>
+            <li><span>Version</span><strong>1.3.1</strong></li>
+            <li><span>Download</span><strong>41.9 MB zip</strong></li>
+            <li><span>Install</span><strong>Portable .exe</strong></li>
+            <li><span>Price</span><strong class="free">Free — don't sell it</strong></li>
+            <li><span>Bugs</span><strong>.a3cdq on Discord</strong></li>
+          </ul>
+          <p class="glance-foot">No installer, no account, no telemetry dashboard. Extract the zip and run it.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Features</p>
+          <h2>Small app. A lot of moving parts.</h2>
+          <p>Everything below is there for one reason: keep four real players alive when the proxies underneath them are not.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </span>
+            <h3>Four real players</h3>
+            <p>Four Twitch embeds, each hosted at the minimum size Twitch expects for autoplay and view tracking, then scaled into the tile.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 3 3v6.5M15.5 18H9a3 3 0 0 1-3-3V8.5"/></svg>
+            </span>
+            <h3>One proxy per tile</h3>
+            <p>Every mini-browser gets its own SOCKS5 relay, including authenticated proxies. One tile cannot reuse another tile's route.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 9-12h-7z"/></svg>
+            </span>
+            <h3>Fastest-first checks</h3>
+            <p>Proxies are ranked by real playback speed and latency. Dead, blocked, and page-only proxies are skipped or kept as last resorts.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg>
+            </span>
+            <h3>Automatic fallback</h3>
+            <p>If a tile stalls or its browser crashes, the next spare is verified and dropped in. If the spare queue is empty, a fresh batch is fetched.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+            </span>
+            <h3>Live audience count</h3>
+            <p>The footer shows how many tiles are actually playing and the channel's current Twitch viewer count, refreshed in the background.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.2 7.7 7.5 9.5 4.3-1.8 7.5-5.1 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3>Sticky sessions</h3>
+            <p>Each wall slot keeps one persistent WebView2 profile. Twitch cookies and any manual login stay with the tile when its proxy changes.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+            </span>
+            <h3>Setup wizard</h3>
+            <p>On a new PC the wizard checks Windows and WebView2, can install the runtime, and can add a desktop shortcut. No separate .NET download.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><path d="m17 15 3 2-3 2"/></svg>
+            </span>
+            <h3>Fetch best proxies</h3>
+            <p>Ask ProxyScrape for fast live SOCKS5 proxies first, then top up from public sources. Paste your own list or import a .txt file.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg>
+            </span>
+            <h3>Built to be shared</h3>
+            <p>One self-contained .exe inside a zip. Send it to a friend, extract it, run it. It is free — please do not sell it or put it behind a paywall.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">How it works</p>
+          <h2>Three steps, then it mostly looks after itself.</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-num">01</span>
+            <h3>Give it proxies</h3>
+            <p>Paste a list, import a .txt file, or press <strong>Fetch best</strong>. Up to 300 proxies; authenticated SOCKS5 is supported.</p>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <h3>Type a channel</h3>
+            <p>Use a name like <code>shroud</code> or a full link. The default box starts with <code>a3cdq</code>.</p>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <h3>Press Start</h3>
+            <p>It screens the proxies, opens the best four one at a time, and keeps swapping in spares as free proxies die.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="vibecoded">
+      <div class="wrap">
+        <div class="vibe-panel">
+          <div class="vibe-badge">
+            <span class="vibe-dot"></span>
+            Vibecoded with DeepSeek V4.1 Flash
+          </div>
+          <div class="vibe-copy">
+            <h2>Real app. Real rough edges.</h2>
+            <p>
+              This project was built in a vibe-coding workflow with <strong>DeepSeek V4.1 Flash</strong>.
+              It is not a polished commercial product, and it has not been through a formal QA team.
+              It is, however, a working Windows app that opens real Twitch players through real
+              proxies — and it is being tested in public.
+            </p>
+            <p>
+              That means bugs are possible. Twitch can change something, a public proxy can die,
+              or a weird Windows/WebView2 combination can surprise it. If something breaks,
+              please report it instead of assuming it is intentional.
+            </p>
+          </div>
+          <div class="vibe-terminal" aria-hidden="true">
+            <div class="terminal-bar"><span></span><span></span><span></span></div>
+            <pre><code><span class="t-dim">$</span> build --model deepseek-v4.1-flash
+<span class="t-dim">&gt;</span> vibes: enabled
+<span class="t-dim">&gt;</span> four proxies: isolated
+<span class="t-dim">&gt;</span> bugs: possible
+<span class="t-ok">&gt;</span> status: free, not for sale</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="download">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Download</p>
+          <h2>Grab the shareable package.</h2>
+          <p>The zip contains the self-contained Windows app and a README. No installer, no .NET download.</p>
+        </div>
+
+        <div class="download-panel">
+          <div class="download-main">
+            <div class="download-top">
+              <span class="version-pill">v1.3.1</span>
+              <span class="platform-pill">Windows 10/11 x64</span>
+              <span class="size-pill">41.9 MB</span>
+            </div>
+            <h3>Proxy Player 1.3.1</h3>
+            <p class="download-desc">
+              Four real Twitch players, one SOCKS5 proxy per tile, live viewer count, and automatic
+              fallback. The setup wizard handles WebView2 on a fresh PC.
+            </p>
+            <div class="download-actions">
+              <a class="btn btn-primary btn-lg" href="downloads/Proxy-Player-1.3.1.zip" download>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>
+                Download Proxy Player 1.3.1
+              </a>
+              <button class="btn btn-ghost" id="copyDownload" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg>
+                Copy download link
+              </button>
+            </div>
+            <p class="fine">Extract the zip, then run <code>Proxy Player.exe</code>. Windows SmartScreen may warn because the app is not code-signed.</p>
+          </div>
+
+          <aside class="download-side">
+            <h4>What's inside</h4>
+            <ul class="check-list">
+              <li>Self-contained <code>Proxy Player.exe</code></li>
+              <li>README with quick-start notes</li>
+              <li>17 tested starter proxies</li>
+              <li>WebView2 setup wizard</li>
+            </ul>
+            <details class="hash-box">
+              <summary>Verify the download</summary>
+              <p>SHA-256 of the zip:</p>
+              <code class="hash">0C187078E3BEE81FB63BB6CB852F70E6F07A0FDCD7BBAFB5ECC5F5D0671FB0B7</code>
+            </details>
+            <div class="smartscreen">
+              <strong>SmartScreen note</strong>
+              <p>This is an unsigned hobby build. If Windows warns, choose <em>More info</em> → <em>Run anyway</em> only if you trust the source.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bugs">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Bugs &amp; suggestions</p>
+          <h2>Found something weird? Tell .a3cdq.</h2>
+          <p>Bug reports, feature ideas, and “this proxy broke” notes are welcome. The project is free and maintained in spare time.</p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card discord-card">
+            <div class="contact-icon" aria-hidden="true">
+              <svg class="fill" viewBox="0 0 24 24"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.011c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.04.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.331c-1.182 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.419 0 1.333-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.175 1.096 2.156 2.419 0 1.333-.945 2.419-2.156 2.419z"/></svg>
+            </div>
+            <h3>Discord — primary</h3>
+            <p>DM <strong>.a3cdq</strong> on Discord for bugs, suggestions, or a quick “is this supposed to happen?”</p>
+            <div class="handle-row">
+              <code class="handle">.a3cdq</code>
+              <button class="copy-btn" id="copyDiscord" type="button">Copy handle</button>
+            </div>
+            <p class="contact-fine">Please include your Windows version, the channel, what you clicked, and what happened. Never send proxy passwords or Twitch tokens.</p>
+          </article>
+
+          <article class="contact-card">
+            <div class="contact-icon" aria-hidden="true">
+              <svg class="fill" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </div>
+            <h3>GitHub — secondary</h3>
+            <p>Prefer a written trail? Open an issue on the repository. Screenshots, logs, and exact steps help a lot.</p>
+            <a class="text-link" href="https://github.com/script-Cracker/Viewer-Bot/issues" target="_blank" rel="noopener">Open GitHub Issues <span aria-hidden="true">↗</span></a>
+            <p class="contact-fine">The repo also hosts this page and the download package.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq">
+      <div class="wrap narrow">
+        <div class="section-head">
+          <p class="kicker">FAQ</p>
+          <h2>Straight answers.</h2>
+        </div>
+
+        <details>
+          <summary>Is Proxy Player really free?</summary>
+          <p>Yes. Download it, use it, share the zip with friends. Please do not sell it, put it behind a paywall, or bundle it into a paid product. If someone tries to sell it to you, it did not come from the project.</p>
+        </details>
+
+        <details>
+          <summary>Does it need my Twitch account?</summary>
+          <p>No. It opens normal Twitch players in isolated browser profiles. Some channels may show a mature-content gate or ask you to log in; that is Twitch's own page doing that, not Proxy Player collecting credentials.</p>
+        </details>
+
+        <details>
+          <summary>Does it work on Mac or Linux?</summary>
+          <p>No. It is a Windows 10/11 x64 app built on WinForms and WebView2.</p>
+        </details>
+
+        <details>
+          <summary>Will this get me viewers or followers?</summary>
+          <p>It opens real Twitch players through proxies. Twitch decides what counts as a viewer and may filter traffic it does not like. There is no guarantee of viewers, followers, drops, or monetization. Use it responsibly and follow Twitch's Terms of Service.</p>
+        </details>
+
+        <details>
+          <summary>Why does a tile go black or keep buffering?</summary>
+          <p>Free proxies are unreliable. The app verifies each proxy with a real Twitch playback token, HLS playlist, and first video segment, then ranks the playable ones. If a tile stops advancing, it is rejected and replaced. If almost nothing works, press <strong>Fetch best</strong> for a fresh batch.</p>
+        </details>
+
+        <details>
+          <summary>Why does Windows SmartScreen warn me?</summary>
+          <p>The executable is not code-signed. SmartScreen warns about many small hobby apps. Choose <em>More info</em> → <em>Run anyway</em> only if you trust the download source.</p>
+        </details>
+
+        <details>
+          <summary>Does it send my proxy list somewhere?</summary>
+          <p>Proxy settings stay on your PC. The app talks to Twitch for playback and viewer counts, and to the proxy sources you ask it to fetch from. It does not have a telemetry dashboard or a account system.</p>
+        </details>
+
+        <details>
+          <summary>Why is the default channel offline?</summary>
+          <p>The default box is <code>a3cdq</code>. If that channel is offline, the app says so and stops before scanning proxies. Type another channel and press Start when you are ready.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="free">
+      <div class="wrap">
+        <div class="free-panel">
+          <div>
+            <p class="kicker">Keep it free</p>
+            <h2>Free to use. Not for sale.</h2>
+            <p>Proxy Player is a fan-made hobby project. Share the zip, test it, break it, report it. Just don't sell it or pretend it is an official Twitch product.</p>
+          </div>
+          <div class="free-points">
+            <div><span aria-hidden="true">✓</span><p><strong>Share it freely.</strong> Send the zip or this page to anyone who wants to try it.</p></div>
+            <div><span aria-hidden="true">✓</span><p><strong>No paywall.</strong> No “pro” version, no license key, no subscription.</p></div>
+            <div><span aria-hidden="true">✓</span><p><strong>No resale.</strong> Do not rebrand it and sell it as your own product.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand footer-brand" href="#top">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#a970ff"/><path d="M26 20.5 45 32 26 43.5z" fill="#0b0c11"/></svg>
+          </span>
+          <span class="brand-text">Proxy <strong>Player</strong></span>
+        </a>
+        <p class="footer-note">Four Twitch streams, four proxies, one wall. Free, vibecoded, and a little rough around the edges.</p>
+      </div>
+      <div class="footer-links">
+        <a href="downloads/Proxy-Player-1.3.1.zip" download>Download 1.3.1</a>
+        <a href="https://github.com/script-Cracker/Viewer-Bot" target="_blank" rel="noopener">GitHub</a>
+        <a href="#bugs">Report a bug</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>Not affiliated with Twitch. Twitch is a trademark of Twitch Interactive, Inc. Use at your own risk. Provided as-is, with no warranty.</p>
+      <p>Vibecoded with DeepSeek V4.1 Flash · <span id="year">2026</span></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
