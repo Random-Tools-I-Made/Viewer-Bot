@@ -95,7 +95,7 @@
   var downloadBtn = document.getElementById("copyDownload");
   if (downloadBtn) {
     downloadBtn.addEventListener("click", function () {
-      var url = new URL("downloads/Proxy-Player-1.3.1.zip", window.location.href).href;
+      var url = "https://github.com/Random-Tools-I-Made/Viewer-Bot/releases/download/v1.3.1/Proxy-Player-1.3.1.zip";
       copyText(url, "Download link copied.");
     });
   }

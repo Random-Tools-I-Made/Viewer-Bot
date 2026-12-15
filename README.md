@@ -8,18 +8,25 @@ automatic proxy fallback.
 
 ## Download
 
-- **Latest release:** [Proxy Player 1.3.1](https://github.com/Random-Tools-I-Made/Viewer-Bot/releases/latest) (41.9 MB)
-- **Direct zip:** [Proxy-Player-1.3.1.zip](docs/downloads/Proxy-Player-1.3.1.zip) (also stored in this repo)
+- **Release zip:** [Proxy Player 1.3.1](https://github.com/Random-Tools-I-Made/Viewer-Bot/releases/download/v1.3.1/Proxy-Player-1.3.1.zip) (41.9 MB)
+- **Loose files:** [Proxy Player.exe](Proxy%20Player.exe) and [README.txt](README.txt) are committed in this repo
 - **Website:** https://random-tools-i-made.github.io/Viewer-Bot/
 
-Extract the zip and run `Proxy Player.exe`. No installer and no separate .NET download — the
-runtime is bundled. On a fresh PC the setup wizard checks for Microsoft Edge WebView2 and can
-install it for you. The build is not code-signed, so Windows SmartScreen may ask you to confirm.
+Extract the zip and run `Proxy Player.exe` — or download the `.exe` on its own from this repo. No
+installer and no separate .NET download: the runtime is bundled. On a fresh PC the setup wizard
+checks for Microsoft Edge WebView2 and can install it for you. The build is not code-signed, so
+Windows SmartScreen may ask you to confirm.
 
 SHA-256 of `Proxy-Player-1.3.1.zip`:
 
 ```
 0C187078E3BEE81FB63BB6CB852F70E6F07A0FDCD7BBAFB5ECC5F5D0671FB0B7
+```
+
+SHA-256 of `Proxy Player.exe`:
+
+```
+D0EA8464F7281C734FEE0D70867B6237B66D17983307C705D2D6515FEB4F86AA
 ```
 
 ## What it does
@@ -53,5 +60,7 @@ as-is, with no warranty. Not affiliated with any streaming platform. See [LICENS
 
 ## This repository
 
-- `docs/` — the GitHub Pages site (plain HTML/CSS/JS, no build step) and the download package.
+- `Proxy Player.exe` — the self-contained Windows app (also inside the release zip).
+- `README.txt` — the quick-start notes that ship with the app.
+- `docs/` — the GitHub Pages site (plain HTML/CSS/JS, no build step).
 - `.github/workflows/pages.yml` — deploys `docs/` to GitHub Pages on every push to `main`.
